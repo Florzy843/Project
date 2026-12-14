@@ -3,15 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Хомяк</title>
+    <title>Поймай пирата</title>
     <link href="hamster.css" rel="stylesheet">
 </head>
 <body>
-    <h1>Ударь хомяка!</h1>
-    <div class="stats">
-        Счет: <span id="score">0</span> | Время: <span id="time">30</span>с
+    <div class="header-panel">
+        <h1>Поймай пирата!</h1>
+        <div class="stats">
+            Счет: <span id="score">0</span> | Время: <span id="time">60</span>с
+        </div>
+        <button id="startBtn" onclick="startGame()">Начать игру</button>
     </div>
-    <button id="startBtn" onclick="startGame()">Начать игру</button>
 
     <div class="grid">
         <div class="hole"><div class="mole"></div></div>
@@ -24,6 +26,9 @@
         <div class="hole"><div class="mole"></div></div>
         <div class="hole"><div class="mole"></div></div>
     </div>
+    <img id="cursor" src="img/xxx.png">
+    <img id="flash" src="img/images.png">
+    
 
     <script src="hamster.js"></script>
 </body>
