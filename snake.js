@@ -12,6 +12,7 @@ function divide() {
              ctx.strokeRect(i, j, 20, 20) 
             }
     }
+    
 
 }
 divide()
