@@ -9,7 +9,8 @@ body {
   min-height: 100vh;
 }
 
-.game-wrapper {
+.game {
+  width: min(406px, 94vw);
   text-align: center;
 }
 
@@ -33,7 +34,126 @@ h1 {
   border-radius: 10px;
   box-shadow: 0 0 20px #0077ff, 0 0 40px #0077ff;
   display: block;
-  margin: 0 auto 20px;
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  margin: 0;
+}
+
+.board {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+#loss:not([hidden]) {
+  position: absolute;
+  inset: 3px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 9, 33, .77);
+}
+
+.loss-card {
+  width: 80%;
+  max-width: 306px;
+  box-sizing: border-box;
+  padding: clamp(10px, 5vw, 22px) 12px;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(ellipse at top, #213469, #0d1532 70%);
+  border: 2px solid #65d8ff;
+  border-radius: 20px;
+  box-shadow: 0 6px 0 #102653, 0 15px 32px #03071c99;
+}
+
+.pixel-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pixel-scene img {
+  width: min(9vw, 38px);
+  image-rendering: pixelated;
+}
+.pixel-scene img + img { margin-left: -4px; }
+.pixel-scene span {
+  width: 4px;
+  height: 4px;
+  background: #ff91bb;
+  margin: 0 22px;
+  box-shadow: -10px 0 #ff91bb, 10px 0 #ff91bb;
+}
+.loss-card h2 {
+  margin: 8px 0 0;
+  font-size: min(8vw, 34px);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+#result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 14px;
+  font-size: 17px;
+  color: #ccd9ff;
+}
+#finalScore {
+  color: #ff9ac1;
+  font: bold min(10vw, 42px)/1 monospace;
+}
+#retry {
+  display: block;
+  width: 88%;
+  margin: auto;
+  padding: 10px 0;
+  background: #ffac56;
+  color: #24132b;
+  font: bold 17px "Segoe UI", sans-serif;
+  border: none;
+  border-radius: 11px;
+  box-shadow: 0 4px #d06428;
+  cursor: pointer;
+}
+#retry:hover { background: #ffc078; }
+#retry:active { transform: translateY(3px); box-shadow: 0 1px #d06428; }
+#loss a {
+  display: inline-block;
+  color: #99e4ff;
+  text-decoration: none;
+  margin-top: 18px;
+  font-size: 15px;
+}
+#loss a:hover { text-decoration: underline; }
+#loss :focus-visible { outline: 2px solid white; outline-offset: 5px; }
+.game.finished .controls { visibility: hidden; }
+.cup, .victory .pixel-scene { display: none; }
+.victory .cup {
+  display: block;
+  width: min(28vw, 106px);
+  margin: auto;
+  filter: drop-shadow(0 3px 0 #123428);
+}
+.victory .loss-card {
+  background: radial-gradient(ellipse at top, #16574c, #09182b 75%);
+  border-color: #69ffb3;
+  box-shadow: 0 5px #116853, 0 0 36px #28ff9c55;
+}
+.victory #finalScore { color: #83ffc1; }
+.victory #retry {
+  background: #79ffc0;
+  color: #092821;
+  box-shadow: 0 4px #23ad83;
+}
+.victory #retry:hover { background: #abffda; }
+@media (max-width: 420px) {
+  .controls .btn { padding: 10px 6px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #loss:not([hidden]) .loss-card { animation: appear .18s ease-out; }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(8px) scale(.96); }
+  }
 }
 
 .controls {
