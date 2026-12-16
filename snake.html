@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,10 +15,30 @@
                 <span id="score">0</span>
             </div>
 
-            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div class="board">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                <div id="loss" role="dialog" aria-labelledby="lossTitle" aria-describedby="result" hidden>
+                    <div class="loss-card">
+                        <svg class="cup" viewBox="0 0 42 24" aria-hidden="true" shape-rendering="crispEdges">
+                            <path fill="#81ffd0" d="M4 4h1v2h2v1H5v2H4V7H2V6h2zM37 12h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+                            <path fill="#ffae25" fill-rule="evenodd" d="M9 3h24v6h-2v2h-4v-2h3V8h1V5H11v3h1v1h3v2h-4V9H9zM19 14h4v5h3v2H16v-2h3z"/>
+                            <path fill="#ffda50" d="M13 1h16v3h-1v7h-2v2h-2v2h-6v-2h-2v-2h-2V4h-1zM14 21h14v2H14z"/>
+                            <path fill="#fff9bc" d="M13 1h16v1H13zM15 4h2v6h-2z"/>
+                            <path fill="#ea8320" d="M20 4h2v2h3v2h-2v3h-1v-1h-2v1h-1V8h-2V6h3z"/>
+                        </svg>
+                        <div class="pixel-scene" aria-hidden="true">
+                            <img src="image/body.png" alt=""><img src="image/body.png" alt=""><img src="image/head.png" alt="">
+                            <span></span><img src="image/apple.png" alt="">
+                        </div>
+                        <h2 id="lossTitle">Игра окончена</h2>
+                        <p id="result">Твой счёт <strong id="finalScore"></strong></p>
+                        <button type="button" id="retry" onclick="resetGame()"><span aria-hidden="true">↻</span> Начать заново</button>
+                        <a href="index.html">← Назад в меню</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="controls">
-                <button id="restartBtn" class="btn">Начать заново</button>
                 <a href="index.html" class="btn back-btn">← Назад в меню</a>
             </div>
 
