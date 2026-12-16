@@ -131,3 +131,4 @@ document.addEventListener('keydown', function(e) {
         drawSnake()
     }
 })
+// День 2 разработка яблока
