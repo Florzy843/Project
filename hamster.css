@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    /* Фон всей страницы — корабль */
+    background: url('img/download.png') no-repeat center center fixed;
+    background-size: cover;
+    user-select: none;
+}
+
+.header-panel {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0 0 8px 0;
+    text-shadow: 1px 1px 3px #000;
+}
+
+.stats {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    background-color: #d97706;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+button:hover { background-color: #b45309; }
+button:disabled { background-color: #6b7280; cursor: not-allowed; }
+
+.grid {
+    width: 450px;
+    height: 450px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: rgba(0, 0, 0, 0.25);
+    cursor: none;
+}
+
+/* Пушечное дуло */
+.hole {
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    background-image: url('img/pirat-2x-Photoroom.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+}
+
+.mole {
+    width: 90%;
+    height: 90%;
+    position: absolute;
+    left: 5%;
+    top: 100%;
+    transition: top 0.22s ease-out;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+
+.hole.up .mole {
+    top: 10%;
+}
+
+/* Обычный пират */
+.mole.hamster {
+    background-image: url('img/pirat_2026-12-13_20_30_22.097199.png');
+}
+
+/* Испуганный пират после нажатия */
+.mole.hamster-hit {
+    background-image: url('img/fastimg-n2.png');
+}
+
+/* Бочка (бомба) и взрыв */
+.mole.bomb {
+    background-image: url('img/barrel_1194-6441.png');
+}
+
+.mole.boom {
+    background-image: url('img/images.png');
+}
+
+/* Картинка вместо курсора */
+#cursor {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    display: none;
+    z-index: 1000;
+}
+
+/* Вспышка при клике */
+#flash {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    pointer-events: none;
+    display: none;
+    z-index: 999;
+}
